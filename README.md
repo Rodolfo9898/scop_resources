@@ -107,7 +107,7 @@ tar -xzf src/resources.tgz --strip-components=1
 - The scop subject, version 5.0.
 - The archive is provided by 42 for the curriculum; the 42 logo is copyrighted and can
   be used for pedagogical purposes only.
-- `man tar`, `man cmp`, `man bash`
-- Wavefront `.obj` format - https://paulbourke.net/dataformats/obj/
+- [`man tar`](https://man.archlinux.org/man/tar.1), [`man cmp`](https://man.archlinux.org/man/cmp.1), [`man bash`](https://man.archlinux.org/man/bash.1)
+- [Wavefront `.obj` format](https://paulbourke.net/dataformats/obj/)
 
 **Use of AI.** An AI assistant (Claude) reviewed the finished project against the subject, pointed out failures and explained why they did not match the subject, and proposed fixes.
