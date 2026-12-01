@@ -110,6 +110,4 @@ tar -xzf src/resources.tgz --strip-components=1
 - `man tar`, `man cmp`, `man bash`
 - Wavefront `.obj` format - https://paulbourke.net/dataformats/obj/
 
-**Use of AI.** This repository follows the layout of the author's Netpractice_live; an
-AI assistant (Claude, in Claude Code) adapted its script and README to the resources of
-scop at the author's request.
+**Use of AI.** An AI assistant (Claude) reviewed the finished project against the subject, pointed out failures and explained why they did not match the subject, and proposed fixes.
