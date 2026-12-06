@@ -29,13 +29,13 @@ What git keeps:
 
 | File | What it is |
 |---|---|
-| `src/resources.tgz` | The archive from the intranet, untouched: the only copy of the resources in git |
+| `sources/resources.tgz` | The archive from the intranet, untouched: the only copy of the resources in git |
 | `run.sh` | The main: loads the modules, makes sure the files are all at the root (extracting what is missing), or removes them |
-| `src/sh/log.sh` | The messages, and the errors that stop everything |
-| `src/sh/archive.sh` | Finds the archive in `src/`, reads and checks its list of files, says where each one goes, and unpacks it to read from |
-| `src/sh/files.sh` | Checks that the files are all at the root, and extracts from the archive what is missing |
-| `src/sh/destroy.sh` | The opposite: removes the files from the root, so that only what git keeps is left |
-| `.gitignore` | Ignores everything at the root but `run.sh`, `src/` and the README, so the extracted files are never committed |
+| `sources/sh/log.sh` | The messages, and the errors that stop everything |
+| `sources/sh/archive.sh` | Finds the archive in `sources/`, reads and checks its list of files, says where each one goes, and unpacks it to read from |
+| `sources/sh/files.sh` | Checks that the files are all at the root, and extracts from the archive what is missing |
+| `sources/sh/destroy.sh` | The opposite: removes the files from the root, so that only what git keeps is left |
+| `.gitignore` | Ignores everything at the root but `run.sh`, `sources/` and the README, so the extracted files are never committed |
 | `README.md` | This file |
 
 ## Instructions
@@ -53,13 +53,13 @@ What git keeps:
 
 It works in the folder it is in, so it can be started from anywhere. In order:
 
-1. It reads the archive, `src/*.tgz` (exactly one), and looks for each of its files at
+1. It reads the archive, `sources/*.tgz` (exactly one), and looks for each of its files at
    the root, without the archive's top folder: `resources/42.obj` is `42.obj`.
 2. If they are all there, it says so and extracts nothing. If not, it says so, unpacks
    the archive in a temporary folder (removed afterwards) and copies from it the files
    that are missing: `scop_resources: extracting the resources from
-   src/resources.tgz (6 files).` for a fresh clone, `scop_resources: 1 of the 6 files
-   of src/resources.tgz are missing, restoring them.` for a folder that lost one. A
+   sources/resources.tgz (6 files).` for a fresh clone, `scop_resources: 1 of the 6 files
+   of sources/resources.tgz are missing, restoring them.` for a folder that lost one. A
    file that is already there is never overwritten.
 
 `./run.sh --extract` does the same, silently when nothing is missing: it is what the
@@ -71,13 +71,13 @@ wrote is ever removed: a file that was changed is kept and named
 (`scop_resources: kept 1 file(s) that differ from the archive ...`), and so is
 everything the archive does not have. It is what `make fclean` of scop runs.
 
-It stops with a message, and nothing done, when there is no archive, when `src/` holds
+It stops with a message, and nothing done, when there is no archive, when `sources/` holds
 two, when the archive cannot be read, or when a file in it would leave the folder or go
-into `src/` or `.git` (so an archive can never replace the modules).
+into `sources/` or `.git` (so an archive can never replace the modules).
 
 ### How `run.sh` is organized
 
-`run.sh` is only the main. It moves to its own folder, loads the modules of `src/sh/`
+`run.sh` is only the main. It moves to its own folder, loads the modules of `sources/sh/`
 in this order (`log`, `archive`, `files`, `destroy`), and its `main` function does the
 work: `files_ensure` (steps 1 and 2), or `destroy_files`. It always removes the
 temporary folder when it ends, by an `EXIT` trap.
@@ -93,13 +93,13 @@ sets them.
 ### Starting over
 
 To get a file back as the archive has it, delete it and run `./run.sh` again. To use
-another version of the archive, run `./run.sh --destroy`, put the new one in `src/` in
+another version of the archive, run `./run.sh --destroy`, put the new one in `sources/` in
 place of the old one, and run `./run.sh`.
 
 Without `run.sh`:
 
 ```sh
-tar -xzf src/resources.tgz --strip-components=1
+tar -xzf sources/resources.tgz --strip-components=1
 ```
 
 ## Resources

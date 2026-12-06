@@ -2,14 +2,14 @@
 
 # scop_resources, the resources of the scop subject (the models of the intranet archive).
 #
-# This is the main. The work is in the modules of src/sh/, which only define functions (they are loaded here, in this order):
+# This is the main. The work is in the modules of sources/sh/, which only define functions (they are loaded here, in this order):
 #
-#   src/sh/log.sh      the messages, and the errors that stop everything
-#   src/sh/archive.sh  finds the archive in src/, checks its names and unpacks it to read from
-#   src/sh/files.sh    checks that its files are all here, and extracts from the archive what is missing
-#   src/sh/destroy.sh  removes them again, so that only what git keeps is left
+#   sources/sh/log.sh      the messages, and the errors that stop everything
+#   sources/sh/archive.sh  finds the archive in sources/, checks its names and unpacks it to read from
+#   sources/sh/files.sh    checks that its files are all here, and extracts from the archive what is missing
+#   sources/sh/destroy.sh  removes them again, so that only what git keeps is left
 #
-# git keeps this script, the modules and the archive (src/*.tgz), and none of the files in it: they are extracted next to this
+# git keeps this script, the modules and the archive (sources/*.tgz), and none of the files in it: they are extracted next to this
 # script when any of them is missing, and removed on demand. A file that is already here is never overwritten, and one that was
 # changed is never removed.
 #
@@ -23,8 +23,8 @@ ROOT=$(cd -- "$(dirname -- "$0")" && pwd) || exit 1
 cd -- "$ROOT" || exit 1					# everything happens in this folder, wherever it was started from
 
 for module in log archive files destroy; do
-	[ -f "$ROOT/src/sh/$module.sh" ] || { echo "scop_resources: src/sh/$module.sh is missing" >&2; exit 1; }
-	. "$ROOT/src/sh/$module.sh"
+	[ -f "$ROOT/sources/sh/$module.sh" ] || { echo "scop_resources: sources/sh/$module.sh is missing" >&2; exit 1; }
+	. "$ROOT/sources/sh/$module.sh"
 done
 
 main()
@@ -39,7 +39,7 @@ main()
 			;;
 		--destroy)
 			archive_find
-			[ -n "$ARCHIVE" ] || log_fail "no archive in src/ (src/*.tgz) to tell what the resources are"
+			[ -n "$ARCHIVE" ] || log_fail "no archive in sources/ (sources/*.tgz) to tell what the resources are"
 			archive_list
 			destroy_files
 			[ "$REMOVED" -gt 0 ] || [ "${#KEPT[@]}" -gt 0 ] || log_say "no file of the archive is here."

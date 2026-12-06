@@ -45,7 +45,7 @@ files_extract()
 files_ensure()
 {
 	archive_find
-	[ -n "$ARCHIVE" ] || log_fail "there is no archive in src/ (src/*.tgz) to extract the resources from"
+	[ -n "$ARCHIVE" ] || log_fail "there is no archive in sources/ (sources/*.tgz) to extract the resources from"
 	archive_list
 	files_look
 	[ "$TOTAL" -gt 0 ] || log_fail "there is no file in $ARCHIVE"
